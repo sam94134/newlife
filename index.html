@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五行命格香氛推算</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1a1a35;--gold:#c9a84c;--gold2:#e8c97a;--cream:#f5f0e8;--ivory:#faf7f2;
+  --wood-c:#4a8c59;--wood-l:#eaf5e4;
+  --fire-c:#b83a2a;--fire-l:#fce8e4;
+  --earth-c:#b07d1a;--earth-l:#faf0d5;
+  --metal-c:#5a7090;--metal-l:#e8eff7;
+  --water-c:#1a5fa0;--water-l:#ddeeff;
+  --text:#222;--text2:#666;--text3:#999;
+  --bg:#fff;--bg2:#f7f4ef;--bg3:#f0ece4;
+  --border:#e0d8cc;--radius:12px;--radius-sm:8px;
+}
+body{font-family:'Noto Serif TC','Georgia',serif;background:var(--bg2);color:var(--text);min-height:100vh}
+.page{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+
+/* header */
+.header{text-align:center;padding:32px 0 24px}
+.header-badge{display:inline-block;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);color:var(--gold);border-radius:20px;padding:4px 18px;font-size:12px;letter-spacing:3px;margin-bottom:14px}
+.header h1{font-size:28px;color:var(--navy);letter-spacing:4px;margin-bottom:6px}
+.header p{font-size:13px;color:var(--text2);letter-spacing:1px}
+
+/* card */
+.card{background:var(--bg);border-radius:var(--radius);border:1px solid var(--border);padding:24px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.section-label{font-size:10px;letter-spacing:3px;color:var(--text3);text-transform:uppercase;margin-bottom:10px}
+
+/* form */
+.field{margin-bottom:16px}
+label{display:block;font-size:13px;color:var(--text2);margin-bottom:5px}
+input,select{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;color:var(--text);background:var(--bg2);font-family:inherit;appearance:none}
+input:focus,select:focus{outline:none;border-color:var(--gold);background:#fff}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:11px;color:var(--text3);margin-top:5px;line-height:1.6}
+
+/* tabs */
+.tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:7px 16px;border:1px solid var(--border);border-radius:20px;font-size:13px;cursor:pointer;background:transparent;color:var(--text2);font-family:inherit;transition:all .15s}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* button */
+.btn{width:100%;padding:13px;border-radius:var(--radius);border:1px solid var(--navy);background:var(--navy);color:#fff;font-size:15px;cursor:pointer;font-family:inherit;letter-spacing:1px;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btn.secondary{background:transparent;color:var(--navy);margin-top:8px}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* method detail boxes */
+.method-box{background:var(--bg2);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:10px;font-size:13px;color:var(--text2);line-height:1.9;border-left:3px solid var(--border)}
+.method-box.bazi{border-left-color:var(--fire-c)}
+.method-box.name{border-left-color:var(--wood-c)}
+.method-box.ziwei{border-left-color:var(--water-c)}
+.method-box strong{color:var(--text);font-weight:600}
+
+/* bars */
+.bar-wrap{margin-bottom:12px}
+.bar-header{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.bar-name{font-weight:600}
+.bar-track{height:8px;border-radius:4px;background:var(--bg3)}
+.bar-fill{height:8px;border-radius:4px;transition:width .7s ease}
+
+/* product cards */
+.products{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.prod-card{border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;transition:border-color .15s;position:relative}
+.prod-card:hover{border-color:#aaa}
+.prod-card.rec{border-color:var(--gold);border-width:2px}
+.prod-card.sel{border-color:var(--navy);border-width:2px;background:var(--bg2)}
+.prod-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin-bottom:6px;letter-spacing:1px}
+.prod-badge.r{background:#fff8e1;color:#8a6000}
+.prod-badge.s{background:#e3f0ff;color:#1a3d70}
+.prod-name{font-size:15px;font-weight:700;margin-bottom:3px}
+.prod-mood{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:8px}
+.scent-list{display:flex;flex-wrap:wrap;gap:4px}
+.scent{font-size:11px;padding:2px 8px;border-radius:10px}
+
+/* final */
+.final-top{text-align:center;padding:20px 0 16px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.final-icon{font-size:48px;margin-bottom:8px}
+.final-name{font-size:24px;font-weight:700;margin-bottom:4px}
+.final-mood{font-size:13px;color:var(--text2)}
+.final-badge{display:inline-block;font-size:11px;padding:4px 14px;border-radius:20px;margin-top:10px;letter-spacing:1px}
+.ritual-box{border-left:3px solid #b5d4f4;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--text2);line-height:1.9;background:#f0f6ff;border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.explain-box{background:var(--bg2);border-radius:var(--radius-sm);padding:14px 16px;font-size:13px;color:var(--text2);line-height:1.9}
+.explain-box strong{color:var(--text)}
+
+/* back link */
+.back{background:none;border:none;color:var(--text3);font-size:13px;cursor:pointer;padding:0 0 14px;font-family:inherit;display:flex;align-items:center;gap:4px}
+.back:hover{color:var(--text2)}
+
+/* footer */
+.footer{text-align:center;font-size:11px;color:var(--text3);padding:24px 0 0;letter-spacing:1px}
+
+/* step */
+.step{display:none}
+.step.active{display:block}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="header-badge">五行命格香氛</div>
+  <h1>命格推算系統</h1>
+  <p>輸入姓名與生日，三法合參，找到您的五行噴霧</p>
+</div>
+
+<!-- ── STEP 1: 輸入 ── -->
+<div class="step active" id="s-input">
+  <div class="card">
+    <p class="section-label">基本資料</p>
+    <div class="field">
+      <label>姓名（繁體中文）</label>
+      <input type="text" id="inp-name" placeholder="例：施大偉" maxlength="6">
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <label>出生日期</label>
+        <input type="date" id="inp-birth">
+      </div>
+      <div class="field">
+        <label>出生時辰</label>
+        <select id="inp-hour">
+          <option value="23">子時　23:00–01:00</option>
+          <option value="1">丑時　01:00–03:00</option>
+          <option value="3">寅時　03:00–05:00</option>
+          <option value="5">卯時　05:00–07:00</option>
+          <option value="7">辰時　07:00–09:00</option>
+          <option value="9">巳時　09:00–11:00</option>
+          <option value="11">午時　11:00–13:00</option>
+          <option value="13">未時　13:00–15:00</option>
+          <option value="15">申時　15:00–17:00</option>
+          <option value="17">酉時　17:00–19:00</option>
+          <option value="19">戌時　19:00–21:00</option>
+          <option value="21">亥時　21:00–23:00</option>
+          <option value="-1">不確定出生時辰</option>
+        </select>
+        <p class="hint">子時橫跨午夜 23:00–01:00</p>
+      </div>
+    </div>
+
+    <p class="section-label" style="margin-top:4px">推算方式</p>
+    <div class="tabs">
+      <button class="tab on" data-m="all">三法合參</button>
+      <button class="tab" data-m="bazi">八字</button>
+      <button class="tab" data-m="name">姓名學</button>
+      <button class="tab" data-m="ziwei">紫微</button>
+    </div>
+    <button class="btn" id="btn-calc">推算我的五行命格 →</button>
+  </div>
+</div>
+
+<!-- ── STEP 2: 結果 ── -->
+<div class="step" id="s-result">
+  <button class="back" id="btn-back1">← 重新輸入</button>
+  <div class="card" id="result-analysis">
+    <p class="section-label" id="res-name-label"></p>
+    <h2 style="font-size:18px;font-weight:700;margin-bottom:16px;color:var(--navy)">命理分析結果</h2>
+    <div id="method-boxes"></div>
+    <p class="section-label" style="margin-top:8px">五行能量分佈</p>
+    <div id="bars"></div>
+    <div id="suggest-box" style="margin-top:12px;padding:12px 16px;background:var(--bg2);border-radius:var(--radius-sm);font-size:13px;color:var(--text2)"></div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">選擇您的噴霧</p>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:4px">系統建議補充最弱的五行，您也可以依直覺選擇</p>
+    <div class="products" id="prod-grid"></div>
+    <button class="btn" id="btn-confirm" disabled style="margin-top:16px">請先選擇噴霧</button>
+  </div>
+</div>
+
+<!-- ── STEP 3: 最終 ── -->
+<div class="step" id="s-final">
+  <button class="back" id="btn-back2">← 重新選擇</button>
+  <div class="card">
+    <div class="final-top" id="final-top"></div>
+    <p class="section-label">使用儀式</p>
+    <div class="ritual-box" id="final-ritual"></div>
+    <p class="section-label" style="margin-top:14px">五行能量說明</p>
+    <div class="explain-box" id="final-explain"></div>
+    <button class="btn" id="btn-restart" style="margin-top:20px">為其他人推算 ↺</button>
+  </div>
+</div>
+
+<div class="footer">五行命格香氛推算系統　・　純前端運算，不收集個人資料</div>
+</div>
+
+<script>
+const STROKE_DB = {
+  "一":1,"乙":1,"丨":1,"丿":1,"亅":1,"二":2,"十":2,"丁":2,"七":2,"乃":2,
+  "了":2,"人":2,"入":2,"八":2,"九":2,"刀":2,"力":2,"又":2,"卜":2,"匕":2,
+  "三":3,"上":3,"下":3,"丸":3,"久":3,"也":3,"亡":3,"凡":3,"刃":3,"千":3,
+  "口":3,"土":3,"士":3,"大":3,"女":3,"子":3,"寸":3,"小":3,"山":3,"川":3,
+  "工":3,"己":3,"已":3,"巳":3,"干":3,"弓":3,"才":3,"及":3,"丫":3,"叉":3,
+  "于":3,"万":3,"勺":3,"么":3,"中":4,"之":4,"乏":4,"互":4,"五":4,"井":4,
+  "今":4,"介":4,"元":4,"允":4,"內":4,"公":4,"六":4,"冬":4,"分":4,"切":4,
+  "化":4,"匹":4,"午":4,"升":4,"反":4,"天":4,"太":4,"夫":4,"孔":4,"少":4,
+  "尤":4,"引":4,"心":4,"戈":4,"手":4,"文":4,"方":4,"日":4,"月":4,"木":4,
+  "水":4,"火":4,"牛":4,"王":4,"片":4,"父":4,"爪":4,"牙":4,"比":4,"毛":4,
+  "氏":4,"止":4,"欠":4,"歹":4,"殳":4,"气":4,"爻":4,"丑":4,"云":4,"仁":4,
+  "仇":4,"仍":4,"什":4,"仆":4,"仔":4,"从":4,"以":4,"付":5,"世":5,"主":5,
+  "令":5,"代":5,"他":5,"兄":5,"冉":5,"出":5,"北":5,"占":5,"可":5,"古":5,
+  "右":5,"台":5,"史":5,"司":5,"四":5,"外":5,"失":5,"奴":5,"它":5,"尼":5,
+  "左":5,"市":5,"平":5,"幼":5,"弘":5,"必":5,"打":5,"本":5,"末":5,"札":5,
+  "正":5,"母":5,"民":5,"永":5,"玉":5,"瓜":5,"甲":5,"申":5,"白":5,"皮":5,
+  "目":5,"矛":5,"石":5,"示":5,"禾":5,"穴":5,"立":5,"仙":5,"仟":5,"充":5,
+  "冊":5,"刊":5,"功":5,"包":5,"卉":5,"半":5,"卯":5,"印":5,"去":5,"句":5,
+  "叮":5,"只":5,"召":5,"叫":5,"加":5,"仕":5,"交":6,"亦":6,"伊":6,"任":6,
+  "伍":6,"休":6,"先":6,"光":6,"共":6,"再":6,"冰":6,"列":6,"刑":6,"划":6,
+  "危":6,"合":6,"吉":6,"同":6,"名":6,"后":6,"吐":6,"向":6,"地":6,"多":6,
+  "好":6,"如":6,"安":6,"宇":6,"存":6,"字":6,"守":6,"早":6,"有":6,"朱":6,
+  "次":6,"死":6,"江":6,"灰":6,"百":6,"竹":6,"米":6,"羊":6,"老":6,"考":6,
+  "至":6,"自":6,"色":6,"行":6,"西":6,"年":6,"式":6,"戎":6,"曲":6,"朵":6,
+  "此":6,"池":6,"污":6,"牟":6,"牠":6,"各":6,"吃":6,"因":6,"在":6,"圳":6,
+  "圭":6,"妃":6,"妄":6,"妁":6,"汝":6,"呂":6,"成":6,"仲":6,"伐":6,"件":6,
+  "价":6,"仰":6,"仵":6,"串":7,"亨":7,"伸":7,"作":7,"你":7,"免":7,"利":7,
+  "判":7,"別":7,"劫":7,"助":7,"努":7,"吞":7,"吟":7,"吳":7,"吹":7,"告":7,
+  "困":7,"坐":7,"址":7,"坑":7,"均":7,"坊":7,"妙":7,"妥":7,"妨":7,"孝":7,
+  "完":7,"宋":7,"局":7,"希":7,"形":7,"我":7,"改":7,"攻":7,"更":7,"束":7,
+  "杜":7,"材":7,"村":7,"每":7,"沙":7,"沈":7,"沒":7,"汪":7,"灶":7,"男":7,
+  "私":7,"究":7,"系":7,"肚":7,"見":7,"谷":7,"豆":7,"足":7,"身":7,"車":7,
+  "佇":7,"何":7,"佐":7,"佑":7,"伺":7,"伴":7,"伶":7,"位":7,"低":7,"住":7,
+  "佔":7,"余":7,"李":7,"把":7,"批":7,"找":7,"技":7,"抄":7,"折":7,"扶":7,
+  "択":7,"並":8,"乖":8,"典":8,"其":8,"函":8,"到":8,"制":8,"刷":8,"券":8,
+  "具":8,"兔":8,"兩":8,"冽":8,"初":8,"受":8,"命":8,"和":8,"委":8,"妹":8,
+  "姐":8,"始":8,"孤":8,"官":8,"宜":8,"宗":8,"定":8,"居":8,"岸":8,"岡":8,
+  "弦":8,"往":8,"忠":8,"忽":8,"念":8,"性":8,"怡":8,"怪":8,"房":8,"承":8,
+  "拉":8,"放":8,"明":8,"服":8,"東":8,"松":8,"析":8,"河":8,"泥":8,"泡":8,
+  "炎":8,"爭":8,"版":8,"物":8,"玩":8,"的":8,"直":8,"知":8,"社":8,"空":8,
+  "臥":8,"舍":8,"芽":8,"虎":8,"表":8,"采":8,"金":8,"長":8,"門":8,"青":8,
+  "非":8,"雨":8,"侖":8,"來":8,"依":8,"使":8,"佳":8,"侃":8,"侑":8,"侍":8,
+  "佰":8,"供":8,"例":8,"侵":8,"乘":9,"亭":9,"保":9,"信":9,"侯":9,"俊":9,
+  "便":9,"促":9,"俗":9,"係":9,"削":9,"前":9,"勁":9,"南":9,"厚":9,"哀":9,
+  "哇":9,"品":9,"城":9,"姚":9,"姻":9,"娃":9,"宣":9,"室":9,"客":9,"巷":9,
+  "思":9,"指":9,"拾":9,"政":9,"故":9,"春":9,"段":9,"泉":9,"洋":9,"洗":9,
+  "活":9,"派":9,"炭":9,"為":9,"界":9,"皆":9,"相":9,"砂":9,"秋":9,"科":9,
+  "紅":9,"美":9,"背":9,"胡":9,"致":9,"苦":9,"范":9,"茅":9,"虹":9,"要":9,
+  "負":9,"軍":9,"重":9,"面":9,"風":9,"食":9,"首":9,"香":9,"施":9,"怎":9,
+  "冠":9,"勇":9,"哈":9,"哉":9,"型":9,"威":9,"建":9,"弭":9,"弯":9,"乾":10,
+  "修":10,"倍":10,"個":10,"候":10,"借":10,"倉":10,"值":10,"倒":10,"剛":10,"原":10,
+  "員":10,"哲":10,"孫":10,"宮":10,"射":10,"徐":10,"恩":10,"扇":10,"振":10,"時":10,
+  "書":10,"核":10,"框":10,"氣":10,"海":10,"浪":10,"消":10,"烈":10,"特":10,"班":10,
+  "益":10,"真":10,"破":10,"祝":10,"秦":10,"素":10,"航":10,"記":10,"訓":10,"財":10,
+  "起":10,"高":10,"馬":10,"骨":10,"鬼":10,"夏":10,"展":10,"峰":10,"恐":10,"拿":10,
+  "旅":10,"案":10,"桂":10,"根":10,"格":10,"泰":10,"浮":10,"浦":10,"烏":10,"狼":10,
+  "留":10,"病":10,"眠":10,"祖":10,"純":10,"納":10,"紋":10,"紙":10,"能":10,"脂":10,
+  "做":11,"側":11,"停":11,"健":11,"務":11,"動":11,"問":11,"國":11,"堂":11,"婚":11,
+  "專":11,"密":11,"寄":11,"將":11,"巢":11,"常":11,"強":11,"情":11,"探":11,"接":11,
+  "推":11,"教":11,"梁":11,"梅":11,"條":11,"淡":11,"淨":11,"深":11,"混":11,"清":11,
+  "理":11,"現":11,"球":11,"產":11,"率":11,"祥":11,"移":11,"符":11,"統":11,"習":11,
+  "脫":11,"船":11,"設":11,"許":11,"郭":11,"陳":16,"陶":11,"魚":11,"鳥":11,"鹿":11,
+  "麥":11,"偉":11,"偵":11,"偷":11,"假":11,"剪":11,"啊":11,"唱":11,"售":11,"唯":11,
+  "堅":11,"婦":11,"崇":11,"帶":11,"康":11,"張":11,"傑":12,"傳":12,"傷":12,"創":12,
+  "喝":12,"喜":12,"圍":12,"場":12,"報":12,"富":12,"寒":12,"廁":12,"復":12,"惠":12,
+  "插":12,"智":12,"最":12,"期":12,"朝":12,"棒":12,"棟":12,"森":12,"殘":12,"測":12,
+  "湖":12,"焦":12,"登":12,"發":12,"短":12,"程":12,"絕":12,"給":12,"結":12,"絲":12,
+  "翔":12,"菜":12,"華":12,"視":12,"評":12,"費":12,"貴":12,"雄":12,"集":12,"順":12,
+  "飯":12,"黃":12,"馮":12,"勝":12,"博":12,"喬":12,"喚":12,"喫":12,"單":12,"備":12,
+  "提":12,"換":12,"晶":12,"晴":12,"曾":12,"朋":12,"棄":12,"湯":12,"港":12,"無":12,
+  "畫":12,"番":12,"絡":12,"著":12,"象":12,"貂":12,"傻":13,"嗎":13,"圓":13,"塊":13,
+  "填":13,"塑":13,"奧":13,"嫌":13,"感":13,"搜":13,"搭":13,"新":13,"楊":13,"極":13,
+  "溫":13,"準":13,"照":13,"煙":13,"瑞":13,"禁":13,"節":13,"經":13,"群":13,"義":13,
+  "腦":13,"葉":13,"試":13,"資":13,"農":13,"運":13,"過":13,"道":13,"雅":13,"電":13,
+  "頑":13,"鼓":13,"嘉":14,"夢":13,"媽":13,"幹":13,"意":13,"想":13,"愛":13,"搖":13,
+  "搞":13,"敬":13,"業":13,"楠":13,"歲":13,"滅":13,"煤":13,"瑀":13,"瑋":13,"睛":13,
+  "福":13,"賈":13,"路":13,"跟":13,"鈴":13,"鉛":13,"預":13,"像":14,"境":14,"壽":14,
+  "寧":14,"廖":14,"慢":14,"摘":14,"構":14,"滴":14,"漂":14,"漸":14,"演":14,"熊":14,
+  "碰":14,"種":14,"稱":14,"綠":14,"維":14,"語":14,"認":14,"誤":14,"說":14,"銀":14,
+  "需":14,"領":14,"嘗":14,"寬":14,"實":14,"對":14,"慣":14,"摩":14,"撒":14,"滿":14,
+  "漁":14,"熙":14,"端":14,"精":14,"綸":14,"網":14,"聞":14,"誠":14,"誓":14,"豪":14,
+  "賓":14,"輔":14,"酸":14,"閣":14,"鳴":14,"默":14,"億":15,"劇":15,"增":15,"審":15,
+  "德":15,"撐":15,"樂":15,"潔":15,"確":15,"範":15,"線":15,"論":15,"請":15,"誰":15,
+  "賣":15,"質":15,"輪":15,"適":15,"醒":15,"銷":15,"鄭":15,"黎":15,"齊":15,"劉":15,
+  "墨":15,"層":15,"廣":15,"數":15,"暫":15,"樣":15,"潘":15,"熱":15,"璃":15,"瑩":15,
+  "箱":15,"糊":15,"緣":15,"蔡":15,"蔣":15,"複":15,"賢":15,"趣":15,"遠":15,"震":15,
+  "整":16,"機":16,"橋":16,"激":16,"濃":16,"燈":16,"獨":16,"積":16,"親":16,"輸":16,
+  "選":16,"錄":16,"錢":16,"雕":16,"頭":16,"靜":16,"龍":16,"盧":16,"燕":16,"興":16,
+  "錦":16,"隨":16,"頸":16,"館":16,"優":17,"壓":17,"應":17,"環":17,"總":17,"聲":17,
+  "謝":17,"賽":17,"韓":17,"薛":17,"點":17,"豐":18,"講":17,"購":17,"儲":17,"嬰":17,
+  "濱":17,"燦":17,"禮":17,"聯":17,"臨":17,"謙":17,"謹":17,"歸":18,"職":18,"轉":18,
+  "醫":18,"鍾":18,"雙":18,"題":18,"魏":18,"戴":18,"簡":18,"藍":18,"舊":18,"檢":18,
+  "歡":18,"濤":18,"燿":18,"璧":18,"翹":18,"蹤":18,"邊":19,"關":19,"難":19,"願":19,
+  "鄧":19,"識":19,"藝":19,"麗":19,"懷":19,"爆":19,"穩":19,"藤":19,"辭":19,"議":20,
+  "競":20,"繼":20,"羅":20,"譚":20,"寶":20,"懸":20,"瀑":20,"籃":20,"顧":21,"驚":23,
+  "鷹":24,"鑫":24,"龔":22,"蘇":22,"讀":22,"變":23
+};
+
+const TIANGAN=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const DIZHI=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const TG_WX={甲:'wood',乙:'wood',丙:'fire',丁:'fire',戊:'earth',己:'earth',庚:'metal',辛:'metal',壬:'water',癸:'water'};
+const DZ_WX={子:'water',丑:'earth',寅:'wood',卯:'wood',辰:'earth',巳:'fire',午:'fire',未:'earth',申:'metal',酉:'metal',戌:'earth',亥:'water'};
+const EL={
+  wood: {zh:'木',icon:'🌿',color:'var(--wood-c)',light:'var(--wood-l)',scents:['檜木','青草','茶樹','竹葉'],mood:'生長・創造・初萌',ritual:'清晨使用，噴於手腕，深呼吸啟動一天能量',product:'青木煥活噴霧'},
+  fire: {zh:'火',icon:'🔥',color:'var(--fire-c)',light:'var(--fire-l)',scents:['玫瑰','龍涎','薑','肉桂'],mood:'熱情・征服・光明',ritual:'午後補噴，噴於頸側，喚醒行動力與領袖氣質',product:'赤火煥顏噴霧'},
+  earth:{zh:'土',icon:'🌾',color:'var(--earth-c)',light:'var(--earth-l)',scents:['廣藿','岩蘭','雪松','香草'],mood:'穩固・豐饒・承載',ritual:'睡前使用，噴於枕側，讓大地能量穩定心神',product:'黃土厚德噴霧'},
+  metal:{zh:'金',icon:'✨',color:'var(--metal-c)',light:'var(--metal-l)',scents:['白茶','鳶尾','白麝','礦石'],mood:'純粹・收斂・洞察',ritual:'專注工作前，噴於空間，清澈頭腦迎接挑戰',product:'白金清透噴霧'},
+  water:{zh:'水',icon:'💧',color:'var(--water-c)',light:'var(--water-l)',scents:['海鹽','沉香','龍涎草','薄荷'],mood:'流動・智慧・蛻變',ritual:'夜間靜思，噴於手心暖香，讓智慧在寧靜中湧現',product:'玄水潤澤噴霧'},
+};
+const EK=['wood','fire','earth','metal','water'];
+const STROKE_WX={1:'wood',2:'wood',3:'fire',4:'fire',5:'earth',6:'earth',7:'metal',8:'metal',9:'water',0:'water'};
+const ZW_PAL=['水','木','木','火','火','土','金','金','水','水','土','火'];
+const ZW_MAP={'木':'wood','火':'fire','土':'earth','金':'metal','水':'water'};
+
+function hourToDZIdx(h){return h===23?0:Math.floor((h+1)/2)%12;}
+
+function yearPillar(y){return{tg:TIANGAN[(y-4)%10],dz:DIZHI[(y-4)%12]};}
+function monthPillar(y,m){
+  const yi=(y-4)%10;
+  return{tg:TIANGAN[(yi*2+m)%10],dz:DIZHI[(m+1)%12]};
+}
+function dayPillar(ds){
+  const diff=Math.round((new Date(ds)-new Date('2000-01-01'))/86400000);
+  return{tg:TIANGAN[((diff%10)+10)%10],dz:DIZHI[((diff%12)+12)%12]};
+}
+function hourPillar(hv,dayTgIdx){
+  if(hv<0)return null;
+  const dz=hourToDZIdx(hv);
+  return{tg:TIANGAN[((dayTgIdx%5)*2+dz)%10],dz:DIZHI[dz]};
+}
+function calcBazi(ds,hv){
+  const d=new Date(ds),y=d.getFullYear(),m=d.getMonth()+1;
+  const yp=yearPillar(y),mp=monthPillar(y,m),dp=dayPillar(ds);
+  const hp=hourPillar(hv,TIANGAN.indexOf(dp.tg));
+  const pillars=hp?[yp,mp,dp,hp]:[yp,mp,dp];
+  const labels=hp?['年柱','月柱','日柱','時柱']:['年柱','月柱','日柱'];
+  const s={wood:0,fire:0,earth:0,metal:0,water:0};
+  pillars.forEach(p=>{if(TG_WX[p.tg])s[TG_WX[p.tg]]+=1.5;if(DZ_WX[p.dz])s[DZ_WX[p.dz]]+=1;});
+  return{s,pillars,labels,hasHour:!!hp};
+}
+function calcName(name){
+  const s={wood:0,fire:0,earth:0,metal:0,water:0};
+  const det=[];
+  for(const ch of name){
+    const strk=STROKE_DB[ch]||((ch.codePointAt(0)%20)+1);
+    const wx=STROKE_WX[strk%10];
+    s[wx]+=2;
+    det.push({ch,strk,wx,fromDB:!!STROKE_DB[ch]});
+  }
+  return{s,det};
+}
+function calcZW(m){
+  const pal=ZW_PAL[m-1];
+  const s={wood:0,fire:0,earth:0,metal:0,water:0};
+  s[ZW_MAP[pal]]+=5;
+  return{s,pal};
+}
+function merge(b,n,z,w){
+  const s={wood:0,fire:0,earth:0,metal:0,water:0};
+  EK.forEach(k=>{s[k]=b[k]*w.b+n[k]*w.n+z[k]*w.z;});
+  return s;
+}
+function weakest(s){return EK.reduce((a,b)=>s[a]<=s[b]?a:b);}
+
+let ST={step:'input',name:'',birth:'',hv:23,method:'all',bazi:null,nm:null,zw:null,merged:null,weak:null,sel:null};
+
+function show(id){['s-input','s-result','s-final'].forEach(s=>{document.getElementById(s).classList.remove('active');});document.getElementById(id).classList.add('active');}
+
+function calc(){
+  const name=document.getElementById('inp-name').value.trim();
+  const birth=document.getElementById('inp-birth').value;
+  const hv=parseInt(document.getElementById('inp-hour').value);
+  if(!name||!birth){alert('請輸入姓名與生日');return;}
+  ST.name=name;ST.birth=birth;ST.hv=hv;
+  const m=new Date(birth).getMonth()+1;
+  ST.bazi=calcBazi(birth,hv);
+  ST.nm=calcName(name);
+  ST.zw=calcZW(m);
+  const wts=ST.method==='bazi'?{b:1,n:0,z:0}:ST.method==='name'?{b:0,n:1,z:0}:ST.method==='ziwei'?{b:0,n:0,z:1}:{b:1,n:.8,z:.5};
+  ST.merged=merge(ST.bazi.s,ST.nm.s,ST.zw.s,wts);
+  ST.weak=weakest(ST.merged);
+  ST.sel=null;
+  renderResult();
+  show('s-result');
+}
+
+function renderResult(){
+  document.getElementById('res-name-label').textContent=ST.name+' 的五行命格分析';
+
+  // method boxes
+  let mh='';
+  const m=ST.method;
+  if(m==='all'||m==='bazi'){
+    const pStr=ST.bazi.pillars.map((p,i)=>ST.bazi.labels[i]+'：'+p.tg+p.dz).join('　');
+    const note=ST.bazi.hasHour?'':'（未提供時辰，三柱推算）';
+    const bs=ST.bazi.s;
+    mh+=`<div class="method-box bazi"><strong>八字</strong>　${pStr} ${note}<br>五行：${EK.map(k=>EL[k].zh+' '+bs[k].toFixed(1)).join('　')}</div>`;
+  }
+  if(m==='all'||m==='name'){
+    const nd=ST.nm.det;
+    const unknown=nd.filter(d=>!d.fromDB);
+    const warn=unknown.length?`<br><span style="color:#c07000">⚠ 「${unknown.map(d=>d.ch).join('、')}」未收錄於字庫，以估算值替代</span>`:'';
+    mh+=`<div class="method-box name"><strong>姓名學</strong>　${nd.map(d=>d.ch+'（'+d.strk+'畫→'+EL[d.wx].zh+'）').join('　')}${warn}</div>`;
+  }
+  if(m==='all'||m==='ziwei'){
+    mh+=`<div class="method-box ziwei"><strong>紫微斗數</strong>　本命宮屬「${ST.zw.pal}」，建議補充對應弱行達到平衡</div>`;
+  }
+  document.getElementById('method-boxes').innerHTML=mh;
+
+  // bars
+  const total=Object.values(ST.merged).reduce((a,b)=>a+b,0)||1;
+  document.getElementById('bars').innerHTML=EK.map(k=>{
+    const el=EL[k],pct=Math.round(ST.merged[k]/total*100),isW=k===ST.weak;
+    return `<div class="bar-wrap">
+      <div class="bar-header">
+        <span class="bar-name" style="color:${el.color}">${el.zh}　<span style="font-size:12px;font-weight:400;color:var(--text2)">${el.product}</span></span>
+        <span style="font-size:12px;color:var(--text2)">${pct}%${isW?' ◀ 最弱':''}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${el.color}"></div></div>
+    </div>`;
+  }).join('');
+
+  const w=EL[ST.weak];
+  document.getElementById('suggest-box').innerHTML=`系統建議補充 <strong style="color:${w.color}">${w.zh}行</strong> 能量，推薦「${w.product}」。也可依直覺選擇其他噴霧。`;
+
+  // products
+  document.getElementById('prod-grid').innerHTML=EK.map(k=>{
+    const el=EL[k],isR=k===ST.weak,isS=k===ST.sel;
+    return `<div class="prod-card${isR?' rec':''}${isS?' sel':''}" data-k="${k}">
+      ${isR?'<span class="prod-badge r">★ 命理推薦</span>':''}
+      ${isS&&!isR?'<span class="prod-badge s">✓ 已選擇</span>':''}
+      <div class="prod-name" style="color:${el.color}">${el.zh} ${el.product}</div>
+      <div class="prod-mood">${el.mood}</div>
+      <div class="scent-list">${el.scents.map(s=>`<span class="scent" style="background:${el.light};color:${el.color}">${s}</span>`).join('')}</div>
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('.prod-card').forEach(c=>{
+    c.onclick=()=>{ST.sel=c.dataset.k;renderResult();};
+  });
+
+  const btn=document.getElementById('btn-confirm');
+  if(ST.sel){btn.disabled=false;btn.textContent='確認選擇「'+EL[ST.sel].product+'」→';}
+  else{btn.disabled=true;btn.textContent='請先選擇噴霧';}
+}
+
+function renderFinal(){
+  const el=EL[ST.sel],isR=ST.sel===ST.weak;
+  document.getElementById('final-top').innerHTML=`
+    <div class="final-icon">${el.icon}</div>
+    <div class="final-name" style="color:${el.color}">${el.product}</div>
+    <div class="final-mood">${el.mood}</div>
+    <span class="final-badge" style="background:${isR?'#fff8e1':'#e3f0ff'};color:${isR?'#8a6000':'#1a3d70'}">${isR?'★ 與命理推薦一致':'♥ 依個人感受選擇'}</span>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;justify-content:center">${el.scents.map(s=>`<span class="scent" style="background:${el.light};color:${el.color}">${s}</span>`).join('')}</div>`;
+  document.getElementById('final-ritual').textContent=el.ritual;
+  document.getElementById('final-explain').innerHTML=isR
+    ?`命理三法推算，${ST.name}的<strong>${el.zh}行</strong>能量偏弱。「${el.product}」香調以${el.scents[0]}、${el.scents[1]}為基底，補充並喚醒命格中缺乏的${el.zh}行能量，達到五行平衡的狀態。`
+    :`${ST.name}選擇以直覺感受為引導，選擇了<strong>${el.zh}行</strong>「${el.product}」。五行能量的補充有時超越命理計算，身體的共鳴往往是最準確的指引。`;
+}
+
+// ── events ──
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');ST.method=t.dataset.m;};
+});
+document.getElementById('btn-calc').onclick=calc;
+document.getElementById('btn-confirm').onclick=()=>{renderFinal();show('s-final');};
+document.getElementById('btn-back1').onclick=()=>show('s-input');
+document.getElementById('btn-back2').onclick=()=>show('s-result');
+document.getElementById('btn-restart').onclick=()=>{ST={step:'input',name:'',birth:'',hv:23,method:'all',bazi:null,nm:null,zw:null,merged:null,weak:null,sel:null};document.getElementById('inp-name').value='';document.getElementById('inp-birth').value='';show('s-input');};
+</script>
+</body>
+</html>
