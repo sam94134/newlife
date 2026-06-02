@@ -10,25 +10,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0a0b0f;
-    --mist-blue:#1a2233;
-    --night-violet:#221d2e;
-    --glow:#d8c4a0;
-    --glow-soft:#b8a888;
-    --text-soft:#cfd2dc;
-    --text-faint:#8a8f9e;
+    --paper:#f6f1ea;
+    --paper-2:#efe7dc;
+    --ink:#3a3631;
+    --ink-soft:#6b655d;
+    --ink-faint:#9d968b;
+    --gold:#b89968;
+    --gold-soft:#cbb389;
+    --line:rgba(120,104,80,.22);
   }
   *{ -webkit-tap-highlight-color:transparent; box-sizing:border-box; }
   html,body{ margin:0; height:100%; overflow:hidden; }
   body{
     font-family:'Noto Serif TC',serif;
-    background:var(--ink);
-    color:var(--text-soft);
+    background:var(--paper);
+    color:var(--ink);
     -webkit-font-smoothing:antialiased;
   }
   .display{ font-family:'Cormorant Garamond','Noto Serif TC',serif; }
 
-  /* ---- stage ---- */
   #stage{
     position:relative; width:100vw; height:100dvh; max-width:480px; margin:0 auto;
     overflow:hidden;
@@ -38,25 +38,23 @@
     padding:48px 32px; opacity:0; pointer-events:none;
     transition:opacity .9s ease;
     background:
-      radial-gradient(120% 80% at 50% -10%, rgba(70,82,120,.22), transparent 60%),
-      radial-gradient(100% 70% at 80% 110%, rgba(58,46,82,.28), transparent 55%),
-      linear-gradient(160deg,#0c0e15 0%,#0a0b0f 55%,#0d0a14 100%);
+      radial-gradient(120% 80% at 50% -10%, rgba(255,250,240,.9), transparent 55%),
+      radial-gradient(100% 70% at 85% 110%, rgba(231,214,190,.55), transparent 55%),
+      linear-gradient(165deg,#faf6ef 0%,#f4ece0 55%,#f0e6d8 100%);
   }
   .screen.active{ opacity:1; pointer-events:auto; }
 
-  /* ---- floating particles ---- */
   .particles{ position:absolute; inset:0; overflow:hidden; pointer-events:none; }
-  .p{ position:absolute; width:3px; height:3px; border-radius:50%;
-      background:var(--glow); opacity:0; filter:blur(.4px);
+  .p{ position:absolute; width:4px; height:4px; border-radius:50%;
+      background:var(--gold-soft); opacity:0; filter:blur(.6px);
       animation:drift linear infinite; }
   @keyframes drift{
     0%{ transform:translateY(20px); opacity:0; }
-    15%{ opacity:.5; }
-    85%{ opacity:.35; }
+    15%{ opacity:.45; }
+    85%{ opacity:.3; }
     100%{ transform:translateY(-110vh); opacity:0; }
   }
 
-  /* ---- fade utility ---- */
   .smoke-out{ animation:smokeOut .55s ease forwards; }
   .smoke-in{ animation:smokeIn .7s ease forwards; }
   @keyframes smokeOut{ to{ opacity:0; filter:blur(8px); transform:translateY(-8px);} }
@@ -65,47 +63,42 @@
   .rise{ opacity:0; transform:translateY(16px); animation:rise .9s ease forwards; }
   @keyframes rise{ to{ opacity:1; transform:none; } }
 
-  /* ---- inputs ---- */
   .field{
-    width:100%; background:transparent; border:none; border-bottom:1px solid rgba(216,196,160,.28);
-    color:#fff; font-family:'Noto Serif TC',serif; font-size:18px; font-weight:300;
+    width:100%; background:transparent; border:none; border-bottom:1px solid var(--line);
+    color:var(--ink); font-family:'Noto Serif TC',serif; font-size:18px; font-weight:300;
     padding:12px 2px; letter-spacing:.12em; text-align:center; outline:none;
     transition:border-color .4s;
   }
-  .field::placeholder{ color:var(--text-faint); letter-spacing:.18em; }
-  .field:focus{ border-color:var(--glow); }
+  .field::placeholder{ color:var(--ink-faint); letter-spacing:.18em; }
+  .field:focus{ border-color:var(--gold); }
 
-  /* ---- CTA capsule ---- */
   .cta{
-    position:relative; border:1px solid rgba(216,196,160,.45);
-    border-radius:999px; padding:16px 28px; color:var(--glow);
-    font-family:'Noto Serif TC',serif; letter-spacing:.22em; font-weight:300; font-size:15px;
-    background:rgba(216,196,160,.03); overflow:hidden; transition:.5s; cursor:pointer;
+    position:relative; border:1px solid var(--gold-soft);
+    border-radius:999px; padding:16px 28px; color:var(--gold);
+    font-family:'Noto Serif TC',serif; letter-spacing:.22em; font-weight:400; font-size:15px;
+    background:rgba(184,153,104,.05); overflow:hidden; transition:.5s; cursor:pointer;
   }
   .cta::after{
     content:''; position:absolute; inset:0; opacity:0; transition:opacity .6s;
-    background:radial-gradient(80% 120% at 50% 50%, rgba(216,196,160,.22), transparent 70%);
+    background:radial-gradient(80% 120% at 50% 50%, rgba(184,153,104,.18), transparent 70%);
   }
-  .cta:hover{ border-color:var(--glow); color:#fff; letter-spacing:.26em; }
+  .cta:hover{ border-color:var(--gold); color:#8a6f44; letter-spacing:.26em; box-shadow:0 8px 24px rgba(184,153,104,.18); }
   .cta:hover::after{ opacity:1; }
 
-  /* ---- option box ---- */
   .opt{
-    border:1px solid rgba(216,196,160,.18); border-radius:14px; padding:18px 20px;
-    background:rgba(255,255,255,.015); color:var(--text-soft); font-weight:300;
+    border:1px solid var(--line); border-radius:14px; padding:18px 20px;
+    background:rgba(255,255,255,.45); color:var(--ink-soft); font-weight:300;
     letter-spacing:.04em; font-size:15.5px; line-height:1.5; cursor:pointer;
     transition:.45s; backdrop-filter:blur(2px); text-align:left;
   }
-  .opt:hover{ border-color:rgba(216,196,160,.55); background:rgba(216,196,160,.04); transform:translateX(2px); }
+  .opt:hover{ border-color:var(--gold-soft); background:rgba(255,255,255,.85); transform:translateX(2px); box-shadow:0 6px 18px rgba(120,104,80,.08); }
 
-  /* ---- progress ---- */
-  .bar{ height:1px; width:100%; background:rgba(216,196,160,.12); border-radius:2px; overflow:hidden; }
-  .bar > i{ display:block; height:100%; width:0; background:linear-gradient(90deg,var(--glow-soft),var(--glow)); transition:width .8s ease; box-shadow:0 0 8px var(--glow); }
+  .bar{ height:1px; width:100%; background:rgba(120,104,80,.12); border-radius:2px; overflow:hidden; }
+  .bar > i{ display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold-soft),var(--gold)); transition:width .8s ease; box-shadow:0 0 8px rgba(184,153,104,.5); }
 
-  /* ---- loading totem ---- */
   .totem{ width:160px; height:160px; }
   .totem path,.totem line,.totem polygon,.totem circle{
-    stroke:var(--glow); stroke-width:1; fill:none; opacity:.0;
+    stroke:var(--gold); stroke-width:1; fill:none; opacity:.0;
     stroke-dasharray:300; stroke-dashoffset:300;
     animation:weave 2.6s ease forwards;
   }
@@ -113,35 +106,34 @@
   .totem.spin{ animation:slowspin 9s linear infinite; }
   @keyframes slowspin{ to{ transform:rotate(360deg);} }
 
-  /* ---- result ---- */
   #screen-result{ transition:opacity .9s ease, background 1.2s ease; }
   .vial{
     width:120px; height:200px; border-radius:14px;
-    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
-    border:1px solid rgba(255,255,255,.18); position:relative; overflow:hidden;
-    box-shadow:0 20px 50px rgba(0,0,0,.5), inset 0 0 30px rgba(255,255,255,.06);
+    background:linear-gradient(160deg, rgba(255,255,255,.85), rgba(255,255,255,.4));
+    border:1px solid rgba(255,255,255,.9); position:relative; overflow:hidden;
+    box-shadow:0 20px 50px rgba(120,104,80,.18), inset 0 0 30px rgba(255,255,255,.5);
   }
   .vial .liquid{ position:absolute; left:0; right:0; bottom:0; height:62%;
-    background:linear-gradient(180deg, transparent, var(--accent,#5a7fae)); opacity:.6; }
+    background:linear-gradient(180deg, transparent, var(--accent,#7c9fc7)); opacity:.45; }
   .vial .cap{ position:absolute; top:-14px; left:50%; transform:translateX(-50%);
-    width:44px; height:26px; border-radius:5px; background:linear-gradient(180deg,#2a2d38,#15171e); border:1px solid rgba(216,196,160,.3); }
+    width:44px; height:26px; border-radius:5px; background:linear-gradient(180deg,#e3d6c0,#c9b48f); border:1px solid rgba(184,153,104,.5); }
   .vial .shine{ position:absolute; top:8%; left:18%; width:14px; height:60%; border-radius:50%;
-    background:linear-gradient(180deg, rgba(255,255,255,.5), transparent); filter:blur(3px); }
+    background:linear-gradient(180deg, rgba(255,255,255,.9), transparent); filter:blur(3px); }
 
   .alert{
     border:1px solid var(--accent,#c98); border-radius:10px; padding:10px 16px;
-    color:#fff; letter-spacing:.1em; font-size:13px; font-weight:400;
-    background:rgba(255,255,255,.04); box-shadow:0 0 18px var(--accent,#c98);
+    color:var(--accent-ink,#8a6f44); letter-spacing:.1em; font-size:13px; font-weight:500;
+    background:rgba(255,255,255,.7); box-shadow:0 0 16px rgba(184,153,104,.2);
     animation:pulse 2.4s ease-in-out infinite;
   }
-  @keyframes pulse{ 0%,100%{ box-shadow:0 0 10px var(--accent);} 50%{ box-shadow:0 0 22px var(--accent);} }
+  @keyframes pulse{ 0%,100%{ box-shadow:0 0 8px rgba(184,153,104,.15);} 50%{ box-shadow:0 0 20px var(--accent);} }
 
-  .btn-primary{ background:var(--accent,#5a7fae); color:#0a0b0f; border-radius:999px;
-    padding:16px; font-weight:500; letter-spacing:.16em; cursor:pointer; transition:.4s; border:none; width:100%; }
-  .btn-primary:hover{ filter:brightness(1.12); transform:translateY(-1px); }
-  .btn-ghost{ border:1px solid rgba(216,196,160,.3); color:var(--glow); border-radius:999px;
-    padding:14px; letter-spacing:.14em; font-weight:300; cursor:pointer; transition:.4s; width:100%; background:transparent; }
-  .btn-ghost:hover{ border-color:var(--glow); }
+  .btn-primary{ background:var(--accent,#7c9fc7); color:#fff; border-radius:999px;
+    padding:16px; font-weight:500; letter-spacing:.16em; cursor:pointer; transition:.4s; border:none; width:100%; box-shadow:0 10px 26px rgba(120,104,80,.18); }
+  .btn-primary:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--gold); border-radius:999px;
+    padding:14px; letter-spacing:.14em; font-weight:400; cursor:pointer; transition:.4s; width:100%; background:transparent; }
+  .btn-ghost:hover{ border-color:var(--gold); background:rgba(184,153,104,.05); }
 
   .scrolly{ overflow-y:auto; -webkit-overflow-scrolling:touch; }
   .scrolly::-webkit-scrollbar{ display:none; }
@@ -154,24 +146,24 @@
   <section id="screen-intro" class="screen active justify-between text-center">
     <div class="particles" id="particles1"></div>
     <div class="rise" style="animation-delay:.1s">
-      <div class="display" style="font-size:13px;letter-spacing:.5em;color:var(--glow-soft)">JEANNE.H</div>
-      <div style="width:24px;height:1px;background:var(--glow-soft);margin:14px auto;opacity:.5"></div>
+      <div class="display" style="font-size:13px;letter-spacing:.5em;color:var(--gold)">JEANNE.H</div>
+      <div style="width:24px;height:1px;background:var(--gold-soft);margin:14px auto;opacity:.7"></div>
     </div>
 
     <div class="flex-1 flex flex-col justify-center">
-      <h1 class="display rise" style="animation-delay:.4s;font-size:34px;line-height:1.45;color:#fff;font-weight:300">
+      <h1 class="display rise" style="animation-delay:.4s;font-size:34px;line-height:1.45;color:var(--ink);font-weight:400">
         最近的你，<br>是不是有點累了？
       </h1>
-      <p class="rise" style="animation-delay:.8s;margin-top:22px;font-size:14px;font-weight:300;letter-spacing:.1em;color:var(--text-faint);line-height:1.9">
-        把名字交給夜色，<br>讓五行為此刻的你，調一支香。
+      <p class="rise" style="animation-delay:.8s;margin-top:22px;font-size:14px;font-weight:300;letter-spacing:.1em;color:var(--ink-soft);line-height:1.9">
+        把名字交給晨光，<br>讓五行為此刻的你，調一支香。
       </p>
     </div>
 
     <div class="rise" style="animation-delay:1.1s">
       <input id="in-name" class="field" type="text" placeholder="你的名字" maxlength="8">
-      <input id="in-bday" class="field" type="date" style="margin-top:24px;color:var(--text-faint)">
+      <input id="in-bday" class="field" type="date" style="margin-top:24px;color:var(--ink-faint)">
       <button class="cta" style="margin-top:40px;width:100%" onclick="startQuiz()">點 擊 解 碼 名 字 磁 場</button>
-      <p style="margin-top:18px;font-size:11px;letter-spacing:.18em;color:#565b69">限 量 封 測 · 全 台 五 百 支</p>
+      <p style="margin-top:18px;font-size:11px;letter-spacing:.18em;color:var(--ink-faint)">限 量 封 測 · 全 台 五 百 支</p>
     </div>
   </section>
 
@@ -179,15 +171,15 @@
   <section id="screen-quiz" class="screen">
     <div class="bar" style="margin-bottom:46px"><i id="progress"></i></div>
     <div id="q-wrap" class="flex-1 flex flex-col justify-center">
-      <div id="q-index" class="display" style="font-size:13px;letter-spacing:.4em;color:var(--glow-soft);margin-bottom:18px">01 / 03</div>
-      <h2 id="q-title" style="font-size:23px;line-height:1.6;color:#fff;font-weight:300;margin-bottom:36px"></h2>
+      <div id="q-index" class="display" style="font-size:13px;letter-spacing:.4em;color:var(--gold);margin-bottom:18px">01 / 03</div>
+      <h2 id="q-title" style="font-size:23px;line-height:1.6;color:var(--ink);font-weight:400;margin-bottom:36px"></h2>
       <div id="q-options" class="flex flex-col gap-3"></div>
     </div>
   </section>
 
   <!-- ============ PAGE 3 — Loading ============ -->
   <section id="screen-loading" class="screen items-center justify-center text-center">
-    <p id="load-text" class="display" style="font-size:16px;letter-spacing:.18em;color:var(--text-soft);margin-bottom:50px;font-weight:300"></p>
+    <p id="load-text" class="display" style="font-size:16px;letter-spacing:.18em;color:var(--ink-soft);margin-bottom:50px;font-weight:400"></p>
     <svg class="totem spin" viewBox="0 0 160 160">
       <circle cx="80" cy="80" r="60" style="animation-delay:0s"/>
       <polygon points="80,28 120,108 40,108" style="animation-delay:.3s"/>
@@ -203,32 +195,32 @@
     <div class="particles" id="particles2"></div>
     <div class="smoke-in" style="display:flex;flex-direction:column;min-height:100%">
       <div style="text-align:center;margin-bottom:30px">
-        <div class="display" style="font-size:12px;letter-spacing:.4em;color:var(--glow-soft)">YOUR SOUL PRESCRIPTION</div>
+        <div class="display" style="font-size:12px;letter-spacing:.4em;color:var(--gold)">YOUR SOUL PRESCRIPTION</div>
       </div>
 
-      <p id="r-emotion" style="font-size:16px;line-height:2;font-weight:300;color:#fff;text-align:center;margin-bottom:34px"></p>
+      <p id="r-emotion" style="font-size:16px;line-height:2;font-weight:300;color:var(--ink);text-align:center;margin-bottom:34px"></p>
 
       <div style="display:flex;gap:20px;align-items:center;margin-bottom:30px">
         <div class="vial"><div class="cap"></div><div class="liquid"></div><div class="shine"></div></div>
         <div style="flex:1">
-          <div id="r-element" class="display" style="font-size:13px;letter-spacing:.3em;color:var(--glow-soft);margin-bottom:6px"></div>
-          <h2 id="r-name" style="font-size:24px;color:#fff;font-weight:400;margin-bottom:14px"></h2>
-          <p id="r-note" style="font-size:13.5px;line-height:1.9;font-weight:300;color:var(--text-soft)"></p>
+          <div id="r-element" class="display" style="font-size:13px;letter-spacing:.3em;color:var(--gold);margin-bottom:6px"></div>
+          <h2 id="r-name" style="font-size:24px;color:var(--ink);font-weight:500;margin-bottom:14px"></h2>
+          <p id="r-note" style="font-size:13.5px;line-height:1.9;font-weight:300;color:var(--ink-soft)"></p>
         </div>
       </div>
 
       <div style="text-align:center;margin:8px 0 24px"><span class="alert" id="r-alert"></span></div>
 
       <div style="text-align:center;margin-bottom:26px">
-        <span style="font-size:13px;color:var(--text-faint);text-decoration:line-through;letter-spacing:.1em">原價 NT$390</span>
-        <span style="font-size:30px;color:#fff;font-weight:500;margin-left:12px">NT$290</span>
-        <div style="font-size:11px;color:var(--text-faint);letter-spacing:.16em;margin-top:4px">封 測 體 驗 價</div>
+        <span style="font-size:13px;color:var(--ink-faint);text-decoration:line-through;letter-spacing:.1em">原價 NT$390</span>
+        <span style="font-size:30px;color:var(--ink);font-weight:500;margin-left:12px">NT$290</span>
+        <div style="font-size:11px;color:var(--ink-faint);letter-spacing:.16em;margin-top:4px">封 測 體 驗 價</div>
       </div>
 
       <div class="flex flex-col gap-3" style="margin-top:auto;padding-bottom:30px">
         <button class="btn-primary">帶 走 我 的 靈 魂 處 方</button>
         <button class="btn-ghost">分 享 我 的 靈 魂 底 色 至 Threads / IG</button>
-        <button class="btn-ghost" style="border:none;color:var(--text-faint);letter-spacing:.16em;font-size:13px" onclick="location.reload()">重 新 測 驗</button>
+        <button class="btn-ghost" style="border:none;color:var(--ink-faint);letter-spacing:.16em;font-size:13px" onclick="location.reload()">重 新 測 驗</button>
       </div>
     </div>
   </section>
@@ -236,27 +228,25 @@
 </div>
 
 <script>
-/* ---------- particles ---------- */
 function seed(id,n){ const w=document.getElementById(id);
   for(let i=0;i<n;i++){ const p=document.createElement('div'); p.className='p';
     p.style.left=Math.random()*100+'%'; p.style.bottom='-10px';
     p.style.animationDuration=(9+Math.random()*10)+'s';
     p.style.animationDelay=(Math.random()*8)+'s';
-    p.style.opacity=Math.random()*.4+.1;
+    p.style.opacity=Math.random()*.35+.1;
     p.style.transform='scale('+(Math.random()*1.4+.4)+')';
     w.appendChild(p);} }
-seed('particles1',26); seed('particles2',22);
+seed('particles1',24); seed('particles2',20);
 
-/* ---------- data ---------- */
 const QUESTIONS=[
-  { q:'夜深時，哪一種「累」最貼近現在的你？',
-    a:[ {t:'A. 腦袋停不下來，明明很累卻睡不著',el:'fire'},
+  { q:'白日裡，哪一種「累」最貼近現在的你？',
+    a:[ {t:'A. 腦袋停不下來，明明很累卻靜不下心',el:'fire'},
         {t:'B. 對什麼都提不起勁，像被抽乾了',el:'water'},
         {t:'C. 一直在照顧別人，沒人問我好不好',el:'earth'},
         {t:'D. 想逃去一個沒人認識我的地方',el:'wood'} ] },
   { q:'如果此刻有一個下午完全屬於你，你會？',
     a:[ {t:'A. 把待辦清單一次清空才安心',el:'metal'},
-        {t:'B. 窩著什麼都不做，放空到天黑',el:'water'},
+        {t:'B. 窩著什麼都不做，放空到日落',el:'water'},
         {t:'C. 去陌生的街角走走、曬曬光',el:'wood'},
         {t:'D. 找個人好好說說話、被理解',el:'earth'} ] },
   { q:'你最希望這支香，帶你回到哪一種感覺？',
@@ -267,21 +257,20 @@ const QUESTIONS=[
 ];
 
 const RESULT={
-  water:{ accent:'#5a7fae', el:'水 — WATER', name:'霧月清泉', emotion:'你不是冷淡，<br>只是把太多情緒留給了夜晚。<br>該讓自己，慢慢流回來了。',
+  water:{ accent:'#7c9fc7', el:'水 — WATER', name:'霧月清泉', emotion:'你不是冷淡，<br>只是把太多情緒留給了自己。<br>該讓自己，慢慢流回來了。',
           note:'前調冷冽如雨後空氣，中段是濕潤的白花與青苔，尾韻乾淨克制。為過度燃燒的人，重新調回平靜的水位。' },
-  wood:{  accent:'#6f9a6b', el:'木 — WOOD', name:'晨曦初醒', emotion:'你想逃，<br>其實是想找一個能重新呼吸的角落。<br>生長，從鬆開開始。',
+  wood:{  accent:'#86b07d', el:'木 — WOOD', name:'晨曦初醒', emotion:'你想逃，<br>其實是想找一個能重新呼吸的角落。<br>生長，從鬆開開始。',
           note:'前調是被露水打濕的綠葉，中段帶無花果與雪松的木質暖意，尾韻清新而有生命力。給渴望重新開始的人。' },
-  fire:{  accent:'#d98a5c', el:'火 — FIRE', name:'落日暖橘', emotion:'停不下來的，<br>是還沒熄滅的你。<br>別讓火只剩下燒，也該有光。',
+  fire:{  accent:'#e0a26a', el:'火 — FIRE', name:'落日暖橘', emotion:'停不下來的，<br>是還沒熄滅的你。<br>別讓火只剩下燒，也該有光。',
           note:'前調是溫熱的血橙與粉紅胡椒，中段琥珀與焚香，尾韻溫暖明亮。為燃燒的人保留一束被照亮的光。' },
-  earth:{ accent:'#bfa06a', el:'土 — EARTH', name:'暖沙安息', emotion:'你接住了所有人，<br>現在，換香味來接住你。<br>放下，也是一種溫柔。',
+  earth:{ accent:'#cdb079', el:'土 — EARTH', name:'暖沙安息', emotion:'你接住了所有人，<br>現在，換香味來接住你。<br>放下，也是一種溫柔。',
           note:'前調是溫潤的鳶尾與杏仁，中段是被陽光曬暖的沙與麝香，尾韻厚實安定。給總在照顧別人的你。' },
-  metal:{ accent:'#9aa6b0', el:'金 — METAL', name:'冷冽淨白', emotion:'你把一切都安排妥當，<br>卻忘了替自己留白。<br>俐落，是為了更輕。',
+  metal:{ accent:'#aab4bd', el:'金 — METAL', name:'冷冽淨白', emotion:'你把一切都安排妥當，<br>卻忘了替自己留白。<br>俐落，是為了更輕。',
           note:'前調是清冽的佛手柑與白胡椒，中段鈴蘭與淡淡金屬感，尾韻乾淨利落。為高效運轉的你，按下安靜的關機鍵。' },
 };
 
-const LOAD_TEXT=['正在連結 [NAME] 的姓名五行磁場…','解析你今晚的情緒頻率…','調香師正在書寫你的處方箋…'];
+const LOAD_TEXT=['正在連結 [NAME] 的姓名五行磁場…','解析你此刻的情緒頻率…','調香師正在書寫你的處方箋…'];
 
-/* ---------- flow ---------- */
 let qi=0; const scores={water:0,wood:0,fire:0,earth:0,metal:0};
 let userName='你';
 
@@ -335,12 +324,13 @@ function topElement(){
 
 function renderResult(){
   const r=RESULT[topElement()];
-  const root=document.documentElement;
-  document.getElementById('screen-result').style.setProperty('--accent', r.accent);
-  document.getElementById('screen-result').style.background =
-    `radial-gradient(120% 80% at 50% -10%, ${r.accent}3a, transparent 60%),
-     radial-gradient(100% 70% at 80% 110%, ${r.accent}22, transparent 55%),
-     linear-gradient(160deg,#0c0e15 0%,#0a0b0f 60%,#0d0a14 100%)`;
+  const res=document.getElementById('screen-result');
+  res.style.setProperty('--accent', r.accent);
+  res.style.setProperty('--accent-ink', '#8a6f44');
+  res.style.background =
+    `radial-gradient(120% 80% at 50% -10%, ${r.accent}33, transparent 55%),
+     radial-gradient(100% 70% at 85% 110%, ${r.accent}22, transparent 55%),
+     linear-gradient(165deg,#faf6ef 0%,#f4ece0 60%,#f1e7d9 100%)`;
   document.querySelector('.vial').style.setProperty('--accent', r.accent);
   document.getElementById('r-emotion').innerHTML=r.emotion;
   document.getElementById('r-element').textContent=r.el;
